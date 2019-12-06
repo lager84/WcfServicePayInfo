@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище kvorumModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ACCOUNT">
+          <Key>
+            <PropertyRef Name="LOG_IN_ID" />
+          </Key>
+          <Property Name="LOG_IN_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ACCOUNT_NAME" Type="nvarchar(max)" />
+          <Property Name="PHONE_NUMBER" Type="nvarchar(max)" />
+          <Property Name="E_MAIL" Type="nvarchar(max)" />
+          <Property Name="PASSWORD" Type="nvarchar(max)" />
+          <Property Name="2F_AUTENTICY" Type="bit" />
+          <Property Name="PHOTO" Type="nvarchar(max)" />
+          <Property Name="CLIENT_ID" Type="int" />
+          <Property Name="ACC_STATUS_ID" Type="int" />
+          <Property Name="LOGIN" Type="nvarchar(max)" />
+          <Property Name="TOKEN_ID" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Function Name="usp_Get_Adddress_by_LS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="LS" Type="varchar(max)" Mode="In" />
+        </Function>
+        <EntityContainer Name="Хранилище kvorumModelContainer">
+          <EntitySet Name="ACCOUNT" EntityType="Self.ACCOUNT" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="kvorumModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="MATORIN_Q" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="usp_Get_Adddress_by_LS" ReturnType="Collection(kvorumModel.usp_Get_Adddress_by_LS_Result)">
+          <Parameter Name="LS" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="ACCOUNTs" EntityType="kvorumModel.ACCOUNT" />
+        </EntityContainer>
+        <ComplexType Name="usp_Get_Adddress_by_LS_Result">
+          <Property Type="String" Name="SCORE_ID" Nullable="false" />
+          <Property Type="String" Name="OBJECT_ADRESS" Nullable="true" />
+          <Property Type="String" Name="ROOM_NUMBER" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="ACCOUNT">
+          <Key>
+            <PropertyRef Name="LOG_IN_ID" />
+          </Key>
+          <Property Name="LOG_IN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACCOUNT_NAME" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PHONE_NUMBER" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="E_MAIL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PASSWORD" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="C2F_AUTENTICY" Type="Boolean" />
+          <Property Name="PHOTO" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CLIENT_ID" Type="Int32" />
+          <Property Name="ACC_STATUS_ID" Type="Int32" />
+          <Property Name="LOGIN" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TOKEN_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище kvorumModelContainer" CdmEntityContainer="MATORIN_Q" >
+          <FunctionImportMapping FunctionImportName="usp_Get_Adddress_by_LS" FunctionName="Хранилище kvorumModel.usp_Get_Adddress_by_LS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="kvorumModel.usp_Get_Adddress_by_LS_Result">
+                <ScalarProperty Name="SCORE_ID" ColumnName="SCORE_ID" />
+                <ScalarProperty Name="OBJECT_ADRESS" ColumnName="OBJECT_ADRESS" />
+                <ScalarProperty Name="ROOM_NUMBER" ColumnName="ROOM_NUMBER" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="ACCOUNTs">
+            <EntityTypeMapping TypeName="kvorumModel.ACCOUNT">
+              <MappingFragment StoreEntitySet="ACCOUNT">
+                <ScalarProperty Name="TOKEN_ID" ColumnName="TOKEN_ID" />
+                <ScalarProperty Name="LOGIN" ColumnName="LOGIN" />
+                <ScalarProperty Name="ACC_STATUS_ID" ColumnName="ACC_STATUS_ID" />
+                <ScalarProperty Name="CLIENT_ID" ColumnName="CLIENT_ID" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+                <ScalarProperty Name="C2F_AUTENTICY" ColumnName="2F_AUTENTICY" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="E_MAIL" ColumnName="E_MAIL" />
+                <ScalarProperty Name="PHONE_NUMBER" ColumnName="PHONE_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NAME" ColumnName="ACCOUNT_NAME" />
+                <ScalarProperty Name="LOG_IN_ID" ColumnName="LOG_IN_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище TestDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="usp_Insert_Pay_by_LS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="PayDate" Type="varchar(max)" Mode="In" />
+          <Parameter Name="PayTime" Type="varchar(max)" Mode="In" />
+          <Parameter Name="Source" Type="varchar(max)" Mode="In" />
+          <Parameter Name="PaySumm" Type="varchar(max)" Mode="In" />
+          <Parameter Name="PaySummFree" Type="varchar(max)" Mode="In" />
+          <Parameter Name="Ls" Type="varchar(max)" Mode="In" />
+          <Parameter Name="FIO" Type="varchar(max)" Mode="In" />
+          <Parameter Name="Castom" Type="varchar(max)" Mode="In" />
+          <Parameter Name="FileName" Type="varchar(max)" Mode="In" />
+        </Function>
+        <EntityContainer Name="Хранилище TestDBModelContainer" />
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="TestDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="TestDBEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="usp_Insert_Pay_by_LS" ReturnType="Collection(TestDBModel.usp_Insert_Pay_by_LS_Result)">
+            <Parameter Name="PayDate" Mode="In" Type="String" />
+            <Parameter Name="PayTime" Mode="In" Type="String" />
+            <Parameter Name="Source" Mode="In" Type="String" />
+            <Parameter Name="PaySumm" Mode="In" Type="String" />
+            <Parameter Name="PaySummFree" Mode="In" Type="String" />
+            <Parameter Name="Ls" Mode="In" Type="String" />
+            <Parameter Name="FIO" Mode="In" Type="String" />
+            <Parameter Name="Castom" Mode="In" Type="String" />
+            <Parameter Name="FileName" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="usp_Insert_Pay_by_LS_Result">
+          <Property Type="String" Name="PayDate" Nullable="true" />
+          <Property Type="String" Name="PayTime" Nullable="true" />
+          <Property Type="String" Name="Source" Nullable="true" />
+          <Property Type="String" Name="PaySumm" Nullable="true" />
+          <Property Type="String" Name="PaySummFree" Nullable="true" />
+          <Property Type="String" Name="Ls" Nullable="true" />
+          <Property Type="String" Name="FIO" Nullable="true" />
+          <Property Type="String" Name="Castom" Nullable="true" />
+          <Property Type="String" Name="FileName" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище TestDBModelContainer" CdmEntityContainer="TestDBEntities" >
+          <FunctionImportMapping FunctionImportName="usp_Insert_Pay_by_LS" FunctionName="Хранилище TestDBModel.usp_Insert_Pay_by_LS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="TestDBModel.usp_Insert_Pay_by_LS_Result">
+                <ScalarProperty Name="PayDate" ColumnName="PayDate" />
+                <ScalarProperty Name="PayTime" ColumnName="PayTime" />
+                <ScalarProperty Name="Source" ColumnName="Source" />
+                <ScalarProperty Name="PaySumm" ColumnName="PaySumm" />
+                <ScalarProperty Name="PaySummFree" ColumnName="PaySummFree" />
+                <ScalarProperty Name="Ls" ColumnName="Ls" />
+                <ScalarProperty Name="FIO" ColumnName="FIO" />
+                <ScalarProperty Name="Castom" ColumnName="Castom" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
